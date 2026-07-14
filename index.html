@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Expense Tracker</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    
+    <!-- ================= Header ================= -->
+
+    <header>
+
+        <div class="logo">
+            <img src="frent.jpeg" alt="">
+            <h2>Smart Expense Tracker</h2>
+        </div>
+
+        <nav>
+            <a href="#index">Home</a>
+
+            <a href="#dashboard">Dashboard</a>
+            <a href="#transaction">Transactions</a>
+            <a href="#report">Reports</a>
+            <a href="#chart">Charts</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <button id="themeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </header>
+
+    <!-- ================= Hero Section ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Manage Your Money <br>
+                Smartly
+            </h1>
+
+            <p>
+
+                Track your income, expenses, savings and
+                monthly reports with beautiful charts.
+
+            </p>
+
+            <button class="startBtn">
+
+                Get Started
+
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/wallet.png" alt="">
+
+        </div>
+
+    </section>
+
+    <!-- ================= Dashboard ================= -->
+
+    <section class="dashboard" id="dashboard">
+
+        <div class="card income">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <h3>Total Income</h3>
+
+            <h2 id="income">₹0</h2>
+
+        </div>
+
+        <div class="card expense">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+            <h3>Total Expense</h3>
+
+            <h2 id="expense">₹0</h2>
+
+        </div>
+
+        <div class="card balance">
+
+            <i class="fa-solid fa-piggy-bank"></i>
+
+            <h3>Balance</h3>
+
+            <h2 id="balance">₹0</h2>
+
+        </div>
+
+        <div class="card saving">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>Savings</h3>
+
+            <h2 id="saving">₹0</h2>
+
+        </div>
+
+    </section>
+
+    <!-- ================= Add Transaction ================= -->
+
+    <section class="transaction" id="transaction">
+
+        <h1>Add Transaction</h1>
+
+        <form id="expenseForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Transaction Name"
+                required>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Amount"
+                required>
+
+            <select id="type">
+
+                <option value="Income">Income</option>
+
+                <option value="Expense">Expense</option>
+
+            </select>
+
+            <select id="category">
+
+                <option>Salary</option>
+
+                <option>Food</option>
+
+                <option>Shopping</option>
+
+                <option>Travel</option>
+
+                <option>Bills</option>
+
+                <option>Medical</option>
+
+                <option>Education</option>
+
+                <option>Entertainment</option>
+
+                <option>Others</option>
+
+            </select>
+
+            <input type="date" id="date">
+
+            <button type="submit">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Transaction
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ================= Search & Filter ================= -->
+
+    <section class="filterSection">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Transaction...">
+
+        <select id="filterCategory">
+
+            <option value="All">All Categories</option>
+
+            <option>Salary</option>
+
+            <option>Food</option>
+
+            <option>Shopping</option>
+
+            <option>Travel</option>
+
+            <option>Bills</option>
+
+            <option>Medical</option>
+
+            <option>Education</option>
+
+            <option>Entertainment</option>
+
+            <option>Others</option>
+
+        </select>
+
+    </section>
+
+    <!-- ================= Transaction Table ================= -->
+
+    <section class="tableSection">
+
+        <h2>Recent Transactions</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>Amount</th>
+
+                    <th>Type</th>
+
+                    <th>Category</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="transactionTable">
+
+            </tbody>
+
+        </table>
+
+    </section>
+        <!-- ================= Monthly Report ================= -->
+
+    <section class="reportSection" id="report">
+
+        <h1>Monthly Expense Report</h1>
+
+        <div class="reportCards">
+
+            <div class="reportCard">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <h3>This Month Income</h3>
+
+                <h2 id="monthIncome">₹0</h2>
+
+            </div>
+
+            <div class="reportCard">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <h3>This Month Expense</h3>
+
+                <h2 id="monthExpense">₹0</h2>
+
+            </div>
+
+            <div class="reportCard">
+
+                <i class="fa-solid fa-coins"></i>
+
+                <h3>Monthly Savings</h3>
+
+                <h2 id="monthSaving">₹0</h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= Budget Alert ================= -->
+
+    <section class="budgetSection">
+
+        <h1>Budget Planner</h1>
+
+        <div class="budgetBox">
+
+            <input
+                type="number"
+                id="budget"
+                placeholder="Enter Monthly Budget">
+
+            <button id="saveBudget">
+
+                Save Budget
+
+            </button>
+
+        </div>
+
+        <div class="progressBar">
+
+            <div id="progress"></div>
+
+        </div>
+
+        <h3 id="budgetMessage">
+            Budget Status
+        </h3>
+
+    </section>
+
+    <!-- ================= Charts ================= -->
+
+    <section class="chartSection" id="chart">
+
+        <h1>Expense Analytics</h1>
+
+        <div class="chartContainer">
+
+            <div class="chartBox">
+
+                <h2>Expense Categories</h2>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <div class="chartBox">
+
+                <h2>Income vs Expense</h2>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= Statistics ================= -->
+
+    <section class="statistics">
+
+        <h1>Financial Statistics</h1>
+
+        <div class="statsGrid">
+
+            <div class="stat">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <h2 id="highestIncome">
+                    ₹0
+                </h2>
+
+                <p>Highest Income</p>
+
+            </div>
+
+            <div class="stat">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+                <h2 id="highestExpense">
+                    ₹0
+                </h2>
+
+                <p>Highest Expense</p>
+
+            </div>
+
+            <div class="stat">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h2 id="totalTransactions">
+                    0
+                </h2>
+
+                <p>Total Transactions</p>
+
+            </div>
+
+            <div class="stat">
+
+                <i class="fa-solid fa-piggy-bank"></i>
+
+                <h2 id="savingRate">
+                    0%
+                </h2>
+
+                <p>Saving Rate</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= Action Buttons ================= -->
+
+    <section class="actionButtons">
+
+        <button id="downloadPDF">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            Download PDF
+
+        </button>
+
+        <button id="exportCSV">
+
+            <i class="fa-solid fa-file-csv"></i>
+
+            Export CSV
+
+        </button>
+
+        <button id="clearData">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Clear All Data
+
+        </button>
+
+    </section>
+
+    <!-- ================= Contact ================= -->
+
+    <section class="contact" id="contact">
+
+        <h1>Contact Us</h1>
+
+        <form id="contactForm">
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                placeholder="Your Email"
+                required>
+
+            <textarea
+                rows="6"
+                placeholder="Your Message"
+                required></textarea>
+
+            <button type="submit">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ================= Footer ================= -->
+
+    <footer>
+
+        <div class="footerContent">
+
+            <img src="end.jpeg" alt="Logo">
+
+            <h2>Smart Expense Tracker</h2>
+
+            <p>
+
+                Track every rupee, plan your future,
+                and achieve your financial goals.
+
+            </p>
+
+            <div class="socialIcons">
+
+                <a href="#"><i class="fab fa-facebook"></i></a>
+
+                <a href="#"><i class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+
+                <a href="#"><i class="fab fa-github"></i></a>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p>
+
+            © 2026 Smart Expense Tracker.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+    <!-- ================= Loader ================= -->
+
+    <div id="loader">
+
+        <div class="spinner"></div>
+
+    </div>
+
+    <!-- ================= JavaScript Files ================= -->
+
+    <script src="script.js"></script>
+    <script src="chart.js"></script>
+    <script src="report.js"></script>
+
+</body>
+
+</html>
